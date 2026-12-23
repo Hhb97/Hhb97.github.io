@@ -68,15 +68,14 @@ section { padding: 42px 0 8px; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 .section-head h2 { font-size: 23px; margin: 0; letter-spacing: -.02em; }
 .section-head p { color: var(--muted); font-size: 13px; margin: 0; }
-.searchbar { display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 0 13px; height: 42px; max-width: 400px; }
+.searchbar { display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 0 16px; height: 52px; max-width: 760px; margin-bottom: 22px; box-shadow: var(--shadow); }
 .searchbar:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
-.searchbar input { border: 0; outline: 0; background: transparent; color: var(--text); width: 100%; font-size: 14px; font-family: inherit; }
+.searchbar input { border: 0; outline: 0; background: transparent; color: var(--text); width: 100%; min-width: 0; font-size: 16px; font-family: inherit; }
 kbd { font: 11px ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--muted); border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; background: var(--surface-2); }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .card { --c: var(--accent); position: relative; display: flex; flex-direction: column; gap: 11px; padding: 20px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; transition: transform .16s, border-color .16s, box-shadow .16s; }
 .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
 .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c) 52%, var(--border)); box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--c) 70%, transparent); }
-.card.hide { display: none; }
 .card-top { display: flex; align-items: center; gap: 11px; }
 .card-icon { width: 38px; height: 38px; flex: none; border-radius: 11px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 13%, transparent); color: var(--c); font-size: 18px; font-weight: 750; }
 .card h3 { font-size: 17px; margin: 0; letter-spacing: -.01em; }
@@ -97,7 +96,26 @@ kbd { font: 11px ui-monospace, SFMono-Regular, Consolas, monospace; color: var(-
 .step b { display: block; font-size: 13px; color: var(--accent); margin-bottom: 7px; }
 .step a { display: block; font-size: 13.5px; padding: 3px 0; color: var(--text-2); }
 .step a:hover { color: var(--accent); }
-.empty { display: none; padding: 30px; text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: 14px; }
+.searching .hero { padding: 26px 0 8px; } .searching .hero .eyebrow, .searching .hero h1, .searching .hero p, .searching .stats, .searching .browse { display: none; }
+.searching .searchbar { margin-bottom: 16px; }
+.results { padding-top: 22px; min-height: 60vh; }
+.res-status { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+.res-sites { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+.res-sites button { font: inherit; font-size: 12.5px; color: var(--text-2); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+.res-sites button i { font-style: normal; color: var(--muted); margin-left: 6px; font-variant-numeric: tabular-nums; }
+.res-sites button:hover { border-color: var(--c); }
+.res-sites button[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--surface)); color: var(--text); font-weight: 650; }
+.res-list { display: grid; gap: 8px; }
+.hit { display: block; padding: 13px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); scroll-margin: 76px; }
+.hit:hover, .hit.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 6%, var(--surface)); }
+.hit-top { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; }
+.hit-top b { font-size: 15.5px; }
+.hit-top em { font-style: normal; font-size: 12.5px; color: var(--muted); }
+.hit-snip { display: block; margin-top: 4px; font-size: 13.4px; color: var(--text-2); overflow-wrap: anywhere; }
+.hit mark { background: color-mix(in srgb, #f5b301 38%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.res-more { width: 100%; margin-top: 12px; padding: 11px; cursor: pointer; font-family: inherit; --c: var(--accent); }
+[hidden] { display: none !important; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 footer { margin-top: 46px; border-top: 1px solid var(--border); padding: 24px 0 36px; color: var(--muted); font-size: 12.5px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } .path { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .hero { padding-top: 40px; } .stats { grid-template-columns: repeat(2, 1fr); } .grid { grid-template-columns: 1fr; } .path { grid-template-columns: 1fr; } .topbar .brand small { display: none; } }
@@ -116,6 +134,7 @@ footer { margin-top: 46px; border-top: 1px solid var(--border); padding: 24px 0 
   <div class="eyebrow">PUBLIC NOTES · 2026</div>
   <h1>把学过的内容，<em>放在一起</em></h1>
   <p>这里汇总了我公开发布的学习站：语言、数学、数据结构与算法、Java 后端、Python、Linux 与 Git、Netty、Java 运维监控、AI Agent、计算机网络、大数据、计算机组成原理、操作系统、模电数电、嵌入式、能源物联网与神经网络。每个卡片都能直达站点首页，按主题继续往下读。</p>
+  <label class="searchbar"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="搜索全部笔记，例如：归零、MVCC、变基" autocomplete="off" spellcheck="false" aria-label="搜索全部笔记" aria-controls="results"><kbd>/</kbd></label>
   <div class="stats">
     <div class="stat"><b>17</b><span>个已部署站点</span></div>
     <div class="stat"><b>889</b><span>篇笔记与演示页</span></div>
@@ -125,10 +144,16 @@ footer { margin-top: 46px; border-top: 1px solid var(--border); padding: 24px 0 
 </div></div>
 
 <main class="wrap">
-<section>
+<section id="results" class="results" hidden aria-label="搜索结果">
+  <p id="resStatus" class="res-status" role="status"></p>
+  <div id="resSites" class="res-sites"></div>
+  <div id="resList" class="res-list"></div>
+  <button id="resMore" class="btn res-more" type="button" hidden></button>
+</section>
+<section class="browse">
   <div class="section-head">
     <h2>全部笔记站</h2>
-    <label class="searchbar"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="搜索站点、主题或关键词…" autocomplete="off"><kbd>/</kbd></label>
+    <p>每张卡片直达站点首页</p>
   </div>
   <div class="grid" id="grid">
 
@@ -269,10 +294,9 @@ footer { margin-top: 46px; border-top: 1px solid var(--border); padding: 24px 0 
     </article>
 
   </div>
-  <div class="empty" id="empty">没有匹配的站点，换个关键词试试。</div>
 </section>
 
-<section>
+<section class="browse">
   <div class="section-head"><h2>按目标找入口</h2><p>不用全部学完，按目标挑一条线走</p></div>
   <div class="path">
     <div class="step"><b>① 打基础</b><a href="https://hhb97.github.io/english-notes/" target="_blank" rel="noopener">英语 · 词句与场景 →</a><a href="https://hhb97.github.io/math-notes/" target="_blank" rel="noopener">数学 · 高数到概率 →</a><a href="https://hhb97.github.io/dsa-notes/" target="_blank" rel="noopener">算法 · 数据结构到题型 →</a><a href="https://hhb97.github.io/network-notes/" target="_blank" rel="noopener">网络 · 协议到抓包 →</a><a href="https://hhb97.github.io/coa-notes/" target="_blank" rel="noopener">组成原理 · 硬件执行 →</a><a href="https://hhb97.github.io/os-notes/" target="_blank" rel="noopener">操作系统 · 并发资源 →</a><a href="https://hhb97.github.io/bigdata-notes/" target="_blank" rel="noopener">大数据 · Flink 到湖仓 →</a><a href="https://hhb97.github.io/neural-networks/" target="_blank" rel="noopener">神经网络 · 数学与直觉 →</a></div>
@@ -290,27 +314,222 @@ footer { margin-top: 46px; border-top: 1px solid var(--border); padding: 24px 0 
 
 <script>
 (function () {
-  var q = document.getElementById('q');
-  var cards = [].slice.call(document.querySelectorAll('.card'));
-  var empty = document.getElementById('empty');
-  function filter() {
-    var v = q.value.trim().toLowerCase();
-    var n = 0;
-    cards.forEach(function (c) {
-      var hit = !v || (c.dataset.text + ' ' + c.textContent).toLowerCase().indexOf(v) >= 0;
-      c.classList.toggle('hide', !hit);
-      if (hit) n++;
-    });
-    empty.style.display = n ? 'none' : 'block';
-  }
-  q.addEventListener('input', filter);
-  document.addEventListener('keydown', function (e) {
-    var typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
-    if (e.key === '/' && !typing) { e.preventDefault(); q.focus(); }
-    if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; filter(); q.blur(); }
+  /* ================= 全站搜索 =================
+   * 站点列表取自下面的卡片，新增站点只要加一张卡片，不用改这里。
+   * 第一步读各站 assets/nav.js（小，标题立即可搜）；第二步在后台读 assets/search-index.json（正文）。
+   * 没有这两个文件的站点（神经网络）从它的首页取链接，再读网页文字。 */
+  var $ = function (id) { return document.getElementById(id); };
+  var input = $('q'), panel = $('results'), list = $('resList'), chips = $('resSites'), status = $('resStatus'), more = $('resMore');
+  var PAGE = 30, shown = PAGE, onlySite = '', active = -1, hits = [], ready = null, timer = 0, pending = 0;
+
+  var sites = [].map.call(document.querySelectorAll('.card'), function (c) {
+    var url = c.querySelector('.btn.primary').href;
+    return {
+      slug: url.replace(/\/+$/, '').split('/').pop(), name: c.querySelector('h3').textContent, url: url,
+      color: c.style.getPropertyValue('--c'),
+      low: c.querySelector('h3').textContent.toLowerCase(), docs: [], state: 'wait'
+    };
   });
-  var btn = document.getElementById('themeBtn');
-  btn.addEventListener('click', function () {
+
+  input.placeholder = '搜遍 ' + sites.length + ' 个站的笔记，例如：归零、MVCC、变基';
+
+  function esc(s) { return s.replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
+  function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function base(s) { return location.origin + '/' + s.slug + '/'; }     // 与各站同源
+  function get(url, type) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return type === 'json' ? r.json() : r.text(); });
+  }
+  function makeDoc(s, title, group, href) {
+    return { s: s, title: title, low: title.toLowerCase(), group: group, href: href, tags: '', text: '', body: '' };
+  }
+
+  function loadNotes(s) {
+    return get(base(s) + 'assets/nav.js').then(function (code) {
+      var w = {}, by = {};
+      new Function('window', code)(w);                                   // nav.js 是自己站点的目录文件
+      (function walk(nodes, group) {
+        nodes.forEach(function (n) {
+          if (n.path) { by[n.path] = makeDoc(s, n.title, group, s.url + '#/' + n.path); s.docs.push(by[n.path]); }
+          if (n.children) walk(n.children, group || n.title);
+        });
+      })(w.NAV, '');
+      s.state = 'title'; refresh();
+      return get(base(s) + 'assets/search-index.json', 'json').then(function (idx) {
+        Object.keys(by).forEach(function (p) {
+          var d = idx.docs[p];
+          if (d) { by[p].tags = d.t || ''; by[p].text = d.x || ''; by[p].body = by[p].text.toLowerCase(); }
+        });
+      });
+    });
+  }
+
+  function loadPages(s) {
+    return get(base(s)).then(function (html) {
+      var dom = new DOMParser().parseFromString(html, 'text/html');
+      var links = [].filter.call(dom.querySelectorAll('a[href$=".html"]'), function (a) { return !/^https?:/.test(a.getAttribute('href')); });
+      s.docs = links.map(function (a) {
+        var tag = a.querySelector('.tag'), extra = tag ? tag.textContent : '';
+        if (tag) tag.remove();
+        var d = makeDoc(s, a.textContent.trim(), extra, s.url + encodeURI(a.getAttribute('href')));
+        d.tags = extra.toLowerCase(); d.src = base(s) + encodeURI(a.getAttribute('href'));
+        return d;
+      });
+      s.state = 'title'; refresh();
+      return Promise.all(s.docs.map(function (d) {
+        return get(d.src).then(function (h) {
+          var p = new DOMParser().parseFromString(h, 'text/html');
+          p.querySelectorAll('script,style,svg').forEach(function (e) { e.remove(); });
+          d.text = p.body.textContent.replace(/\s+/g, ' ').trim(); d.body = d.text.toLowerCase();
+        }).catch(function () { /* 单页失败只影响正文搜索 */ });
+      }));
+    });
+  }
+
+  function load() {
+    if (ready) return ready;
+    ready = Promise.all(sites.map(function (s) {
+      return loadNotes(s).catch(function (e) {
+        if (s.docs.length) throw e;                                      // 目录有了，只是正文没取到
+        return loadPages(s);
+      }).then(function () { s.state = 'done'; }, function () { s.state = s.docs.length ? 'partial' : 'fail'; }).then(refresh);
+    }));
+    return ready;
+  }
+
+  /* ---------- 匹配与排序 ---------- */
+  function count(text, term) {
+    var n = 0, i = text.indexOf(term);
+    while (i >= 0 && n < 20) { n++; i = text.indexOf(term, i + term.length); }
+    return n;
+  }
+  function matcher(term) {
+    // 英文、数字按「词的开头」匹配更准：搜 git 不应把 digit 排在前面
+    var word = /^[a-z0-9]/.test(term) ? new RegExp('(^|[^a-z0-9])' + reEsc(term), 'i') : null;
+    return function (d) {
+      var score = 0, t = d.low.indexOf(term), b = d.body.indexOf(term);
+      if (t >= 0) score += word && !word.test(d.low) ? 20 : 100 + (t === 0 ? 20 : 0) + (d.low === term ? 60 : 0);
+      if (d.tags.indexOf(term) >= 0) score += 40;
+      if (d.s.low.indexOf(term) >= 0) score += 45;                       // 搜「netty 零拷贝」时，Netty 站的文章优先
+      if (b >= 0) score += word && !word.test(d.body) ? 2 : 10 + count(d.body, term);
+      return score;
+    };
+  }
+  function search(terms) {
+    var ms = terms.map(matcher), out = [];
+    sites.forEach(function (s) {
+      s.docs.forEach(function (d) {
+        var total = 0;
+        for (var i = 0; i < ms.length; i++) { var v = ms[i](d); if (!v) return; total += v; }
+        out.push({ d: d, score: total });
+      });
+    });
+    return out.sort(function (a, b) { return b.score - a.score; });
+  }
+  function split(q) {                                                    // 整句没命中时，中文拆成两字一组再试
+    var out = [];
+    q.split(/\s+/).forEach(function (t) {
+      (t.match(/[a-z0-9][a-z0-9_.+#-]*|[一-龥]+/g) || []).forEach(function (p) {
+        if (/^[一-龥]{3,}$/.test(p)) for (var i = 0; i < p.length - 1; i += 2) out.push(p.slice(Math.min(i, p.length - 2), Math.min(i, p.length - 2) + 2));
+        else out.push(p);
+      });
+    });
+    return out.filter(function (t, i) { return out.indexOf(t) === i; });
+  }
+
+  /* ---------- 展示 ---------- */
+  function mark(s, terms) {
+    if (!terms.length) return esc(s);
+    var re = new RegExp('(' + terms.slice().sort(function (a, b) { return b.length - a.length; }).map(reEsc).join('|') + ')', 'ig');
+    return s.split(re).map(function (p, i) { return i % 2 ? '<mark>' + esc(p) + '</mark>' : esc(p); }).join('');
+  }
+  function snippet(d, terms) {
+    var at = -1;
+    terms.forEach(function (t) { var i = d.body.indexOf(t); if (i >= 0 && (at < 0 || i < at)) at = i; });
+    if (at < 0) return '';
+    var st = Math.max(0, at - 36), en = Math.min(d.text.length, at + 110);
+    return (st ? '…' : '') + mark(d.text.slice(st, en), terms) + (en < d.text.length ? '…' : '');
+  }
+
+  function render() {
+    var q = input.value.trim().toLowerCase();
+    document.body.classList.toggle('searching', !!q);
+    panel.hidden = !q;
+    if (!q) { hits = []; return; }
+    var terms = q.split(/\s+/), relaxed = false, all = search(terms);
+    if (!all.length && split(q).length && split(q).join(' ') !== terms.join(' ')) { terms = split(q); all = search(terms); relaxed = all.length > 0; }
+
+    var bySite = {};
+    all.forEach(function (h) { bySite[h.d.s.slug] = (bySite[h.d.s.slug] || 0) + 1; });
+    if (onlySite && !bySite[onlySite]) onlySite = '';
+    hits = onlySite ? all.filter(function (h) { return h.d.s.slug === onlySite; }) : all;
+
+    var loading = sites.filter(function (s) { return s.state === 'wait' || s.state === 'title'; }).length;
+    var failed = sites.filter(function (s) { return s.state === 'fail' || s.state === 'partial'; });
+    status.textContent = (relaxed ? '没有完整匹配，已拆成「' + terms.join('」「') + '」搜索。' : '') +
+      (all.length ? '找到 ' + all.length + ' 篇' : loading ? '搜索中' : '没有找到，换个词试试') +
+      (loading ? '，正文加载中 ' + (sites.length - loading) + ' / ' + sites.length : '') +
+      (failed.length && !loading ? '。' + failed.map(function (s) { return s.name; }).join('、') + ' 没有加载成功，刷新可重试' : '');
+
+    chips.innerHTML = all.length ? [{ slug: '', name: '全部', color: 'var(--accent)', n: all.length }].concat(sites.filter(function (s) { return bySite[s.slug]; })
+      .map(function (s) { return { slug: s.slug, name: s.name, color: s.color, n: bySite[s.slug] }; })
+      .sort(function (a, b) { return b.n - a.n; })).map(function (c) {
+      return '<button type="button" data-s="' + c.slug + '" aria-pressed="' + (c.slug === onlySite) + '" style="--c:' + c.color + '">' + esc(c.name) + '<i>' + c.n + '</i></button>';
+    }).join('') : '';
+
+    var direct = onlySite ? [] : sites.filter(function (s) { return terms.every(function (t) { return s.name.toLowerCase().indexOf(t) >= 0 || s.slug.indexOf(t) >= 0; }); });
+    list.innerHTML = direct.map(function (s) {
+      return '<a class="hit site" style="--c:' + s.color + '" href="' + s.url + '" target="_blank" rel="noopener"><span class="hit-top"><b>' + mark(s.name, terms) + '</b><em>站点首页</em></span></a>';
+    }).join('') + hits.slice(0, shown).map(function (h) {
+      var d = h.d, snip = snippet(d, terms);
+      return '<a class="hit" style="--c:' + d.s.color + '" href="' + esc(d.href) + '" target="_blank" rel="noopener">' +
+        '<span class="hit-top"><b>' + mark(d.title, terms) + '</b><em>' + esc(d.s.name) + (d.group ? ' · ' + esc(d.group) : '') + '</em></span>' +
+        (snip ? '<span class="hit-snip">' + snip + '</span>' : '') + '</a>';
+    }).join('');
+    more.hidden = hits.length <= shown;
+    more.textContent = '再显示 ' + Math.min(PAGE, hits.length - shown) + ' 篇（共 ' + hits.length + '）';
+    setActive(active);
+  }
+  function refresh() {                                                   // 加载中合并刷新，但不互相推迟
+    if (!input.value.trim() || pending) return;
+    pending = setTimeout(function () { pending = 0; render(); }, 80);
+  }
+
+  function setActive(i) {
+    var rows = list.children;
+    active = Math.max(-1, Math.min(i, rows.length - 1));
+    for (var k = 0; k < rows.length; k++) rows[k].classList.toggle('on', k === active);
+    if (active >= 0) rows[active].scrollIntoView({ block: 'nearest' });
+  }
+  function onType() {
+    shown = PAGE; active = -1;
+    load();
+    var v = input.value.trim();
+    history.replaceState(null, '', v ? '?q=' + encodeURIComponent(v) : location.pathname);
+    clearTimeout(timer); timer = setTimeout(render, v ? 90 : 0);
+  }
+
+  input.addEventListener('focus', load);
+  input.addEventListener('input', function () { onlySite = ''; onType(); });
+  input.addEventListener('keydown', function (e) {
+    if (e.isComposing) return;                                           // 输入法选词时的回车、方向键不处理
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+    else if (e.key === 'Enter') { var row = list.children[Math.max(active, 0)]; if (row) row.click(); }
+    else if (e.key === 'Escape') { input.value = ''; onType(); }
+  });
+  chips.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) { onlySite = b.dataset.s; shown = PAGE; active = -1; render(); }
+  });
+  more.addEventListener('click', function () { shown += PAGE; render(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); input.focus(); }
+  });
+  var preset = new URLSearchParams(location.search).get('q');
+  if (preset) { input.value = preset; load(); render(); }
+
+  /* ================= 主题 ================= */
+  $('themeBtn').addEventListener('click', function () {
     var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('hub-theme', next); } catch (e) {}
